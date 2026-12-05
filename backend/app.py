@@ -22,9 +22,17 @@ load_dotenv()
 app = Flask(__name__)
 CORS(
     app,
-    origins=["http://127.0.0.1:5500"],
+    origins=[
+        "http://127.0.0.1:5500",
+        "https://nafisaworks.github.io"
+    ],
     supports_credentials=True
 )
+
+app.config["SECRET_KEY"] = os.getenv("FLASK_SECRET_KEY")
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "None"
+app.config["SESSION_COOKIE_SECURE"] = True
 
 app.config["SECRET_KEY"] = os.getenv("FLASK_SECRET_KEY")
 app.config["SESSION_COOKIE_HTTPONLY"] = True
@@ -2009,4 +2017,8 @@ def get_owner_bookings():
     # ---------------- RUN SERVER ----------------
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
+    )
