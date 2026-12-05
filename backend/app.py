@@ -271,12 +271,41 @@ def admin_logout():
 def get_db_connection():
     return mysql.connector.connect(
         host=os.getenv("DB_HOST"),
-        port=int(os.getenv("DB_PORT")),
+        port=int(os.getenv("DB_PORT", 4000)),
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
-        database=os.getenv("DB_NAME")
+        database=os.getenv("DB_NAME"),
+        ssl_ca="/etc/ssl/certs/ca-certificates.crt",
+        ssl_verify_cert=True,
+        ssl_verify_identity=True
     )
+@app.route("/health/db", methods=["GET"])
+def database_health():
+    connection = None
+    cursor = None
 
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+        cursor.execute("SELECT DATABASE()")
+        database = cursor.fetchone()[0]
+
+        return jsonify({
+            "status": "connected",
+            "database": database
+        }), 200
+
+    except Exception:
+        app.logger.exception("Database health check failed")
+        return jsonify({
+            "status": "database connection failed"
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+        if connection:
+            connection.close()
 
 # ---------------- OWNER REGISTRATION ----------------
 
