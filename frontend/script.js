@@ -1,4 +1,4 @@
-const API = "http://127.0.0.1:5000";
+const API = "https://peer2rent-api.onrender.com";
 const container = document.getElementById("vehicle-container");
 let allVehicles = [];
 const filterSection = document.createElement("div");
