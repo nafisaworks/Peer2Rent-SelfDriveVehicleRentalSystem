@@ -88,7 +88,7 @@ const requestMessage =
 async function loadCustomerBookings() {
     try {
         const meResponse = await fetch(
-            "http://127.0.0.1:5000/customer/me",
+            "https://peer2rent-api.onrender.com/customer/me",
             { credentials: "include" }
         );
         if (!meResponse.ok) {
@@ -103,7 +103,7 @@ async function loadCustomerBookings() {
         customerId = customer.customer_id;
 
         const response = await fetch(
-            "http://127.0.0.1:5000/my-bookings",
+            "https://peer2rent-api.onrender.com/my-bookings",
             { credentials: "include" }
         );
         const bookings = await response.json();
@@ -146,7 +146,7 @@ bookingSelect.addEventListener("change", () => {
 
 
     fetch(
-        "http://127.0.0.1:5000/my-bookings",
+        "https://peer2rent-api.onrender.com/my-bookings",
         { credentials: "include" }
     )
 
@@ -189,7 +189,7 @@ function loadDrivers(location) {
         "<p>Loading drivers for " + location + "...</p>";
 
     fetch(
-        "http://127.0.0.1:5000/drivers?location="
+        "https://peer2rent-api.onrender.com/drivers?location="
         + encodeURIComponent(location),
         { credentials: "include" }
     )
@@ -280,7 +280,7 @@ function loadDrivers(location) {
 
 
                     fetch(
-                        "http://127.0.0.1:5000/driver-requests",
+                        "https://peer2rent-api.onrender.com/driver-requests",
                         {
                             method: "POST",
                             credentials: "include",
